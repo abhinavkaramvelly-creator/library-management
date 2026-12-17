@@ -1,0 +1,82 @@
+@token = 91c4f5e10ca59fe0ff3eb3165ad43599aab84288
+
+### User Registration
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "abhi",
+    "email": "abhi@gmail.com",
+    "password": "Abhi@13"
+}
+
+
+### User login
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+    "username": "abhi",
+    "password": "Abhi@13"
+}
+
+
+### Token Authentication
+GET http://127.0.0.1:8000/api/books/
+Authorization: Token {{token}}
+
+
+### CREATE BOOK
+POST http://127.0.0.1:8000/api/books/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "title": "Python Programming",
+    "author": "Mark Lutz",
+    "category": "Programming",
+    "price": "550.00",
+    "published_year": 2024,
+    "available": true
+}
+
+
+### All Books
+GET http://127.0.0.1:8000/books/
+Authorization: Token {{token}}
+
+### Single Book
+GET http://127.0.0.1:8000/books/1/
+Authorization: Token {{token}}
+
+### Update Book
+PUT http://127.0.0.1:8000/books/1/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "title": "Advanced Python",
+    "author": "Mark Lutz",
+    "category": "Programming",
+    "price": "650.00",
+    "published_year": 2025,
+    "available": true
+}
+
+### Delete Book
+DELETE http://127.0.0.1:8000/books/1/
+Authorization: Token {{token}}
+
+### Invalid Data
+POST http://127.0.0.1:8000/books/
+Content-Type: application/json
+Authorization: Token {{token}}
+
+{
+    "title": "",
+    "author": "Mark Lutz",
+    "category": "Programming",
+    "price": "500.00",
+    "published_year": 2024,
+    "available": true
+}
